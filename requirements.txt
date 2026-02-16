@@ -1,0 +1,48 @@
+# Core
+fastapi
+uvicorn[standard]
+gunicorn
+python-multipart
+slowapi
+pydantic>=2.12.0
+pydantic-settings>=2.12.0
+python-dotenv>=1.2.0
+PyYAML>=6.0.0
+requests>=2.32.5
+anyio>=4.11.0
+httpx>=0.28.1
+urllib3
+redis
+
+# Azure
+azure-core>=1.36.0
+
+# Whisper Audio Parsing
+openai-whisper>=20250625
+
+# PDF Parsing
+pdfplumber>=0.11.8
+
+
+# OCR / Images
+pytesseract>=0.3.13
+
+
+# Video Parsing
+scenedetect>=0.6.7.1
+
+# Data / Utils
+pandas>=2.3.3
+
+
+# File / Media
+moviepy==2.2.1
+
+
+# OpenAI (Core)
+openai==2.9.0
+graphviz
+matplotlib
+dotenv
+azure-cosmos
+openpyxl

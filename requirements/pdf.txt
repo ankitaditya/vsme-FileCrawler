@@ -1,0 +1,3 @@
+pdfplumber>=0.11.8
+pdfminer.six>=20221105
+pypdfium2>=5.0.0

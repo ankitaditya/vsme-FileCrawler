@@ -1,0 +1,9 @@
+-r core.txt
+pytest>=7.0.0
+pytest-cov>=4.0.0
+black>=23.0.0
+pylint>=2.0.0
+mypy>=1.0.0
+sphinx>=5.0.0
+twine>=4.0.0
+click>=8.0

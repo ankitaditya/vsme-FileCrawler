@@ -1,0 +1,14 @@
+{
+  "chunk_id": "root-123",
+  "root_id": "root-123",
+  "parent_chunk_id": null,
+  "level": 0,
+  "chunk_index": 0,
+  "chunk_type": "root",
+  "path": "0",
+  "text_content": null,
+  "summary": "Knowledge Globe for Qatar Airways refund flow",
+  "entities": [],
+  "children": ["c-1", "c-2", "c-3"],
+  "schema_version": "v2"
+}

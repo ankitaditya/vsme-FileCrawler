@@ -1,0 +1,108 @@
+version: "3.9"
+
+# vsme_file_crawler Docker Compose Configuration
+# 
+# Supports three deployment modes:
+# 1. Local crawling only: docker-compose run crawler
+# 2. With Redis session storage: docker-compose up
+# 3. Custom volumes: docker-compose -f docker-compose.override.yml up
+
+services:
+  # =========================================================================
+  # Redis Cache (Optional)
+  # Used for session storage and caching
+  # =========================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: vsme_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    environment:
+      # No password in dev, add in production
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    command: 
+      - "redis-server"
+      - "--appendonly"
+      - "yes"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - vsme_network
+    restart: unless-stopped
+
+  # =========================================================================
+  # File Crawler Service
+  # Main crawler for batch processing
+  # =========================================================================
+  crawler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vsme-file-crawler:0.2.0
+    container_name: vsme_crawler
+    
+    # Mount volume for input files
+    volumes:
+      - ./data/input:/app/data/input:ro           # Read-only input
+      - ./data/storage:/app/data/storage:rw       # Read-write output
+      - ./local:/app/local:rw                     # Indexes and metadata
+    
+    environment:
+      # Crawler Configuration
+      - ROOT_DIR=/app/data/input
+      - STORAGE_ROOT=/app/data/storage
+      - REGISTRY_FILE=/app/data/file_registry.json
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      
+      # Storage Backend (local or azure)
+      - STORAGE_BACKEND=${STORAGE_BACKEND:-local}
+      - VECTOR_STORE=${VECTOR_STORE:-faiss}
+      
+      # Optional: Redis Configuration
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      
+      # Optional: Azure Configuration (only if using Azure)
+      # Uncomment and set if using Azure services
+      # - COSMOS_ENDPOINT=${COSMOS_ENDPOINT:-}
+      # - COSMOS_KEY=${COSMOS_KEY:-}
+      # - COSMOS_DATABASE=${COSMOS_DATABASE:-}
+      # - AZURE_OPENAI_KEY=${AZURE_OPENAI_KEY:-}
+      # - AZURE_OPENAI_API_BASE=${AZURE_OPENAI_API_BASE:-}
+    
+    depends_on:
+      redis:
+        condition: service_healthy
+    
+    networks:
+      - vsme_network
+    
+    # Run crawler command
+    command: 
+      - "--root-dir"
+      - "/app/data/input"
+      - "--storage-root"
+      - "/app/data/storage"
+      - "--verbose"
+    
+    restart: unless-stopped
+
+# =========================================================================
+# Networks
+# =========================================================================
+networks:
+  vsme_network:
+    driver: bridge
+
+# =========================================================================
+# Volumes
+# =========================================================================
+volumes:
+  redis_data:
+    driver: local

@@ -1,0 +1,19 @@
+# Core configuration & utilities
+pydantic>=2.12.0
+pydantic-settings>=2.12.0
+python-dotenv>=1.2.0
+PyYAML>=6.0.0
+requests>=2.32.5
+python-dateutil>=2.9.0
+pandas>=2.3.3
+
+# CLI & basic utilities
+click>=8.1.0
+regex>=2025.1.0
+urllib3>=2.0.0
+anyio>=4.11.0
+httpx>=0.28.1
+
+# Text parsing (core support)
+python-docx>=0.8.11
+openpyxl>=3.0.0

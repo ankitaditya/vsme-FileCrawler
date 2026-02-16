@@ -1,0 +1,14 @@
+{
+  "chunk_id": "c-2",
+  "root_id": "root-123",
+  "parent_chunk_id": null,
+  "level": 1,
+  "chunk_index": 1,
+  "chunk_type": "text",
+  "path": "0/1",
+  "text_content": "Fees section",
+  "summary": "Ticket fee rules",
+  "entities": [{"text": "Fees", "type": "TOPIC", "confidence": 0.9}],
+  "children": [],
+  "schema_version": "v2"
+}
